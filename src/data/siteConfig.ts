@@ -58,7 +58,7 @@ export const siteConfig = {
   tagline: "Driven By Purpose, Guided by Service",
   // Optional: set to "owner/repo" (e.g. "huzaifa-pk/portfolio") to pull the
   // latest GitHub commit timestamp automatically if not auto-detected from git/Vercel.
-  githubRepo: "",
+  githubRepo: "huzaifa-pk/portfolio",
   // Swap your transparent mid-chest cutout portrait here (drop new file in /public/images/)
   profileImage: "/images/profile.png",
   profileAlt: "Portrait of Muhammad Huzaifa",
