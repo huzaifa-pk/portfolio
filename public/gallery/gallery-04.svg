@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 840" width="600" height="840" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="840" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050814"/><stop offset="50%" stop-color="#110a24"/><stop offset="100%" stop-color="#071620"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.5" cy="0.32" r="0.5"><stop offset="0%" stop-color="#00F0FF" stop-opacity="0.4"/><stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.5" cy="0.7" r="0.45"><stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ln" x1="120" y1="140" x2="480" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#FF2BD6"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="840" fill="url(#bg)"/>
+  <rect width="600" height="840" fill="url(#g1)"/>
+  <rect width="600" height="840" fill="url(#g2)"/>
+  <polygon points="300,150 335,245 436,245 354,306 385,402 300,342 215,402 246,306 164,245 265,245" fill="url(#ln)" fill-opacity="0.16" stroke="url(#ln)" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="300" cy="295" r="185" stroke="#00F0FF" stroke-opacity="0.2" stroke-width="1.5" stroke-dasharray="6 10"/>
+  <text x="300" y="595" text-anchor="middle" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="4">GALLERY 04 · AWARDS</text>
+  <text x="300" y="640" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="700">Best Ambassador</text>
+  <text x="300" y="676" text-anchor="middle" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="15" opacity="0.72">Intl. Students Convention &amp; Expo 2026</text>
+</svg>

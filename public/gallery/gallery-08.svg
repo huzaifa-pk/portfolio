@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 580" width="840" height="580" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="840" y2="580" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060714"/><stop offset="50%" stop-color="#130924"/><stop offset="100%" stop-color="#071522"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.25" cy="0.35" r="0.55"><stop offset="0%" stop-color="#00F0FF" stop-opacity="0.36"/><stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.78" cy="0.65" r="0.55"><stop offset="0%" stop-color="#FF2BD6" stop-opacity="0.32"/><stop offset="100%" stop-color="#FF2BD6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ln" x1="120" y1="100" x2="720" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#FF2BD6"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="580" fill="url(#bg)"/>
+  <rect width="840" height="580" fill="url(#g1)"/>
+  <rect width="840" height="580" fill="url(#g2)"/>
+  <circle cx="300" cy="240" r="68" stroke="#00F0FF" stroke-width="3" fill="#00F0FF" fill-opacity="0.08"/>
+  <circle cx="420" cy="210" r="82" stroke="url(#ln)" stroke-width="3.5" fill="#A855F7" fill-opacity="0.1"/>
+  <circle cx="540" cy="240" r="68" stroke="#FF2BD6" stroke-width="3" fill="#FF2BD6" fill-opacity="0.08"/>
+  <text x="420" y="224" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="800">500+</text>
+  <text x="420" y="425" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">Volunteer Leadership</text>
+  <text x="420" y="460" text-anchor="middle" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="4">GALLERY 08 · LEADERSHIP</text>
+</svg>

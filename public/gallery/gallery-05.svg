@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 560" width="860" height="560" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="860" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#080511"/><stop offset="50%" stop-color="#190822"/><stop offset="100%" stop-color="#0a0f1f"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.5" cy="0.45" r="0.55"><stop offset="0%" stop-color="#FF2BD6" stop-opacity="0.34"/><stop offset="100%" stop-color="#FF2BD6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ln" x1="120" y1="80" x2="740" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#FF2BD6"/>
+    </linearGradient>
+  </defs>
+  <rect width="860" height="560" fill="url(#bg)"/>
+  <rect width="860" height="560" fill="url(#g1)"/>
+  <g opacity="0.14" stroke="#A855F7"><path d="M0 140H860M0 280H860M0 420H860M215 0V560M430 0V560M645 0V560"/></g>
+  <path d="M430 330C430 330 340 278 340 220C340 190 364 168 392 168C410 168 424 178 430 192C436 178 450 168 468 168C496 168 520 190 520 220C520 278 430 330 430 330Z" fill="url(#ln)" fill-opacity="0.18" stroke="url(#ln)" stroke-width="4.5" stroke-linejoin="round"/>
+  <circle cx="430" cy="242" r="142" stroke="#FF2BD6" stroke-opacity="0.28" stroke-width="1.5"/>
+  <text x="430" y="438" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="29" font-weight="700">Project Rahmat</text>
+  <text x="430" y="474" text-anchor="middle" fill="#F0ABFC" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="4">GALLERY 05 · COMMUNITY OUTREACH</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060714"/>
+      <stop offset="55%" stop-color="#110924"/>
+      <stop offset="100%" stop-color="#071522"/>
+    </linearGradient>
+    <radialGradient id="g1" cx="0.75" cy="0.25" r="0.6">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.2" cy="0.75" r="0.58">
+      <stop offset="0%" stop-color="#FF2BD6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF2BD6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave" x1="80" y1="120" x2="720" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="50%" stop-color="#A855F7"/>
+      <stop offset="100%" stop-color="#FF2BD6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#g1)"/>
+  <rect width="800" height="500" fill="url(#g2)"/>
+  <path d="M-20 350C120 230 260 410 410 260C560 110 680 280 830 160" stroke="url(#wave)" stroke-width="4" opacity="0.8"/>
+  <path d="M-20 385C140 260 280 440 430 290C580 140 700 310 830 195" stroke="#00F0FF" stroke-width="2" opacity="0.35"/>
+  <g transform="translate(275,148)">
+    <path d="M70 28L12 72L70 116" stroke="#00F0FF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M180 28L238 72L180 116" stroke="#FF2BD6" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M145 14L105 130" stroke="#A855F7" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <circle cx="150" cy="120" r="6" fill="#00F0FF"/>
+  <circle cx="655" cy="110" r="8" fill="#FF2BD6" opacity="0.85"/>
+  <circle cx="620" cy="360" r="5" fill="#A855F7"/>
+  <text x="400" y="346" text-anchor="middle" fill="url(#wave)" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="2">DEVFEST HARIPUR</text>
+  <text x="400" y="384" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="4" opacity="0.8">2026 · GDG LIVE PK × GDGoC PAF-IAST</text>
+</svg>
