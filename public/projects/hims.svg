@@ -1,43 +1,43 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#050812"/>
-      <stop offset="50%" stop-color="#0b1026"/>
-      <stop offset="100%" stop-color="#140821"/>
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="50%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#18181B"/>
     </linearGradient>
     <radialGradient id="g1" cx="0.2" cy="0.25" r="0.6">
-      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="g2" cx="0.82" cy="0.78" r="0.6">
       <stop offset="0%" stop-color="#A855F7" stop-opacity="0.36"/>
       <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="neon" x1="120" y1="100" x2="680" y2="400" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="0%" stop-color="#22D3EE"/>
       <stop offset="50%" stop-color="#A855F7"/>
-      <stop offset="100%" stop-color="#FF2BD6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
   <rect width="800" height="500" fill="url(#g1)"/>
   <rect width="800" height="500" fill="url(#g2)"/>
-  <g opacity="0.12" stroke="#00F0FF" stroke-width="1">
+  <g opacity="0.12" stroke="#22D3EE" stroke-width="1">
     <path d="M0 100H800M0 200H800M0 300H800M0 400H800M100 0V500M200 0V500M300 0V500M400 0V500M500 0V500M600 0V500M700 0V500"/>
   </g>
-  <rect x="130" y="95" width="540" height="310" rx="22" fill="#0B1120" fill-opacity="0.75" stroke="url(#neon)" stroke-width="2"/>
-  <rect x="165" y="135" width="140" height="230" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#00F0FF" stroke-opacity="0.4"/>
-  <rect x="195" y="175" width="80" height="10" rx="5" fill="#00F0FF" fill-opacity="0.75"/>
+  <rect x="130" y="95" width="540" height="310" rx="22" fill="#18181B" fill-opacity="0.75" stroke="url(#neon)" stroke-width="2"/>
+  <rect x="165" y="135" width="140" height="230" rx="14" fill="#F4F4F5" fill-opacity="0.04" stroke="#22D3EE" stroke-opacity="0.4"/>
+  <rect x="195" y="175" width="80" height="10" rx="5" fill="#22D3EE" fill-opacity="0.75"/>
   <rect x="195" y="202" width="62" height="8" rx="4" fill="#A855F7" fill-opacity="0.6"/>
-  <rect x="195" y="226" width="72" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.25"/>
-  <rect x="195" y="250" width="54" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.2"/>
-  <rect x="330" y="135" width="305" height="106" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#A855F7" stroke-opacity="0.45"/>
+  <rect x="195" y="226" width="72" height="8" rx="4" fill="#F4F4F5" fill-opacity="0.25"/>
+  <rect x="195" y="250" width="54" height="8" rx="4" fill="#F4F4F5" fill-opacity="0.2"/>
+  <rect x="330" y="135" width="305" height="106" rx="14" fill="#F4F4F5" fill-opacity="0.04" stroke="#A855F7" stroke-opacity="0.45"/>
   <path d="M355 190H415L435 160L460 220L485 170L505 195H610" stroke="url(#neon)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="330" y="260" width="142" height="105" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#00F0FF" stroke-opacity="0.35"/>
-  <path d="M401 285V340M374 312H428" stroke="#00F0FF" stroke-width="10" stroke-linecap="round"/>
-  <rect x="492" y="260" width="143" height="105" rx="14" fill="#FFFFFF" fill-opacity="0.04" stroke="#FF2BD6" stroke-opacity="0.4"/>
-  <circle cx="563" cy="306" r="24" stroke="#FF2BD6" stroke-width="3" fill="#FF2BD6" fill-opacity="0.12"/>
-  <path d="M552 306L560 314L575 298" stroke="#00F0FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="165" y="65" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3" opacity="0.9">JAVA · OOP · UML · RBAC</text>
-  <text x="400" y="458" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" opacity="0.72">Healthcare Information Management System</text>
+  <rect x="330" y="260" width="142" height="105" rx="14" fill="#F4F4F5" fill-opacity="0.04" stroke="#22D3EE" stroke-opacity="0.35"/>
+  <path d="M401 285V340M374 312H428" stroke="#22D3EE" stroke-width="10" stroke-linecap="round"/>
+  <rect x="492" y="260" width="143" height="105" rx="14" fill="#F4F4F5" fill-opacity="0.04" stroke="#A855F7" stroke-opacity="0.4"/>
+  <circle cx="563" cy="306" r="24" stroke="#A855F7" stroke-width="3" fill="#A855F7" fill-opacity="0.12"/>
+  <path d="M552 306L560 314L575 298" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="165" y="65" fill="#22D3EE" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="3" opacity="0.9">JAVA · OOP · UML · RBAC</text>
+  <text x="400" y="458" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="500" opacity="0.72">Healthcare Information Management System</text>
 </svg>

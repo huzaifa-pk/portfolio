@@ -1,53 +1,70 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "framer-motion";
+import { m, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { usePointer } from "@/components/ui/PointerProvider";
 
-/**
- * Subtle desktop-only radial glow following the cursor.
- * GPU-friendly (transform only), hidden on touch devices & reduced motion.
- */
+const GLOW_SIZE = 480;
+const HALF = GLOW_SIZE / 2;
+
 export default function CursorGlow() {
   const prefersReducedMotion = useReducedMotion();
+  const pointer = usePointer();
   const [enabled, setEnabled] = useState(false);
 
-  const rawX = useMotionValue(-400);
-  const rawY = useMotionValue(-400);
-  const x = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.5 });
-  const y = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.5 });
-
   useEffect(() => {
-    if (prefersReducedMotion) return;
-    const isFinePointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)",
-    ).matches;
-    if (!isFinePointer) return;
-
+    if (prefersReducedMotion || !pointer) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     setEnabled(true);
-    const handleMove = (event: MouseEvent) => {
-      rawX.set(event.clientX - 220);
-      rawY.set(event.clientY - 220);
-    };
-    window.addEventListener("mousemove", handleMove, { passive: true });
-    return () => window.removeEventListener("mousemove", handleMove);
-  }, [prefersReducedMotion, rawX, rawY]);
+  }, [pointer, prefersReducedMotion]);
 
-  if (!enabled) return null;
+  if (!enabled || !pointer) return null;
+
+  return <CursorGlowInner pointer={pointer} />;
+}
+
+function CursorGlowInner({
+  pointer,
+}: {
+  pointer: NonNullable<ReturnType<typeof usePointer>>;
+}) {
+  const rawX = useTransform(pointer.clientX, (v) => v - HALF);
+  const rawY = useTransform(pointer.clientY, (v) => v - HALF);
+  const x = useSpring(rawX, { stiffness: 150, damping: 24, mass: 0.45 });
+  const y = useSpring(rawY, { stiffness: 150, damping: 24, mass: 0.45 });
+  const baseOpacity = useSpring(pointer.isInside, {
+    stiffness: 200,
+    damping: 28,
+  });
+  const interactiveSpring = useSpring(pointer.isInteractive, {
+    stiffness: 260,
+    damping: 26,
+  });
+
+  const scale = useTransform(interactiveSpring, [0, 1], [1, 1.24]);
+  const opacity = useTransform(
+    [baseOpacity, interactiveSpring] as const,
+    ([inside, active]: number[]) => inside * (0.78 + active * 0.22),
+  );
 
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      data-cursor-glow=""
+      className="pointer-events-none fixed inset-0 z-[var(--z-cursor-glow)] overflow-hidden"
     >
-      <motion.div
-        style={{ x, y }}
-        className="h-[440px] w-[440px] rounded-full bg-[radial-gradient(circle,rgba(0,240,255,0.08)_0%,rgba(139,92,246,0.05)_38%,transparent_70%)]"
-      />
+      <m.div
+        style={{ x, y, scale, opacity }}
+        className="h-[480px] w-[480px] rounded-full will-change-transform"
+      >
+        <div
+          className="h-full w-full rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(34, 211, 238, 0.19) 0%, rgba(168, 85, 247, 0.085) 42%, transparent 72%)",
+          }}
+        />
+      </m.div>
     </div>
   );
 }

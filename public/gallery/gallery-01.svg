@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="600" y2="800" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#050814"/><stop offset="50%" stop-color="#0d1128"/><stop offset="100%" stop-color="#190826"/>
+      <stop offset="0%" stop-color="#09090B"/><stop offset="50%" stop-color="#18181B"/><stop offset="100%" stop-color="#18181B"/>
     </linearGradient>
-    <radialGradient id="g1" cx="0.3" cy="0.28" r="0.6"><stop offset="0%" stop-color="#00F0FF" stop-opacity="0.45"/><stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.8" cy="0.72" r="0.6"><stop offset="0%" stop-color="#FF2BD6" stop-opacity="0.35"/><stop offset="100%" stop-color="#FF2BD6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g1" cx="0.3" cy="0.28" r="0.6"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.45"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.8" cy="0.72" r="0.6"><stop offset="0%" stop-color="#A855F7" stop-opacity="0.35"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0"/></radialGradient>
     <linearGradient id="ln" x1="100" y1="150" x2="500" y2="650" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#FF2BD6"/>
+      <stop offset="0%" stop-color="#22D3EE"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
   <rect width="600" height="800" fill="url(#bg)"/>
@@ -14,9 +14,9 @@
   <rect width="600" height="800" fill="url(#g2)"/>
   <rect x="60" y="60" width="480" height="680" rx="28" stroke="url(#ln)" stroke-opacity="0.35" stroke-width="1.5"/>
   <circle cx="300" cy="340" r="140" stroke="url(#ln)" stroke-width="3" opacity="0.8"/>
-  <circle cx="300" cy="340" r="95" stroke="#00F0FF" stroke-opacity="0.4" stroke-dasharray="6 10" stroke-width="2"/>
-  <path d="M245 340L280 305L315 375L355 320" stroke="#00F0FF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="300" y="590" text-anchor="middle" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="4">GALLERY 01 · TECH EVENTS</text>
-  <text x="300" y="632" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">DevFest Haripur</text>
-  <text x="300" y="666" text-anchor="middle" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="16" opacity="0.72">Keynote &amp; Community Stage</text>
+  <circle cx="300" cy="340" r="95" stroke="#22D3EE" stroke-opacity="0.4" stroke-dasharray="6 10" stroke-width="2"/>
+  <path d="M245 340L280 305L315 375L355 320" stroke="#22D3EE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="590" text-anchor="middle" fill="#22D3EE" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="4">GALLERY 01 · TECH EVENTS</text>
+  <text x="300" y="632" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="700">DevFest Haripur</text>
+  <text x="300" y="666" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="16" opacity="0.72">Keynote &amp; Community Stage</text>
 </svg>

@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" width="820" height="540" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="820" y2="540" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090613"/><stop offset="55%" stop-color="#170a24"/><stop offset="100%" stop-color="#06141e"/>
+      <stop offset="0%" stop-color="#09090B"/><stop offset="55%" stop-color="#18181B"/><stop offset="100%" stop-color="#09090B"/>
     </linearGradient>
     <radialGradient id="g1" cx="0.25" cy="0.65" r="0.55"><stop offset="0%" stop-color="#A855F7" stop-opacity="0.45"/><stop offset="100%" stop-color="#A855F7" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2" cx="0.82" cy="0.3" r="0.55"><stop offset="0%" stop-color="#00F0FF" stop-opacity="0.35"/><stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.82" cy="0.3" r="0.55"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
     <linearGradient id="ln" x1="0" y1="0" x2="820" y2="540" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#FF2BD6"/>
+      <stop offset="0%" stop-color="#22D3EE"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
   <rect width="820" height="540" fill="url(#bg)"/>
@@ -14,9 +14,9 @@
   <rect width="820" height="540" fill="url(#g2)"/>
   <path d="M-10 380C180 260 320 420 500 260C660 120 740 240 840 160" stroke="url(#ln)" stroke-width="3.5" opacity="0.7"/>
   <path d="M-10 420C180 300 330 450 520 300C680 170 760 280 840 200" stroke="#A855F7" stroke-width="2" opacity="0.35"/>
-  <rect x="280" y="135" width="260" height="190" rx="24" fill="#FFFFFF" fill-opacity="0.04" stroke="url(#ln)" stroke-width="2"/>
+  <rect x="280" y="135" width="260" height="190" rx="24" fill="#F4F4F5" fill-opacity="0.04" stroke="url(#ln)" stroke-width="2"/>
   <text x="410" y="232" text-anchor="middle" fill="url(#ln)" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="800">1.7M+</text>
-  <text x="410" y="272" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" opacity="0.8">PKR FUNDS RAISED</text>
-  <text x="410" y="425" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Welfare Society Drive</text>
+  <text x="410" y="272" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="14" letter-spacing="3" opacity="0.8">PKR FUNDS RAISED</text>
+  <text x="410" y="425" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Welfare Society Drive</text>
   <text x="410" y="460" text-anchor="middle" fill="#A855F7" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="4">GALLERY 02 · WELFARE</text>
 </svg>

@@ -139,7 +139,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "EMAIL_NOT_CONFIGURED",
         error:
-          "Email delivery is not configured yet (add GMAIL_APP_PASSWORD to .env.local and restart the server). Please use the Open Email App button below.",
+          "Contact delivery is temporarily unavailable. Please use the Open Email App button below.",
       },
       { status: 503 },
     );

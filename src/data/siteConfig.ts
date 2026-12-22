@@ -56,16 +56,17 @@ export const siteConfig = {
   bio: "Software Engineering undergraduate passionate about building technology-driven solutions, managing impactful projects, and creating meaningful change through leadership and collaboration.",
   location: "Haripur, Pakistan",
   tagline: "Driven By Purpose, Guided by Service",
-  // Optional: set to "owner/repo" (e.g. "huzaifa-pk/portfolio") to pull the
-  // latest GitHub commit timestamp automatically if not auto-detected from git/Vercel.
-  githubRepo: "huzaifa-pk/portfolio",
-  // Swap your transparent mid-chest cutout portrait here (drop new file in /public/images/)
-  profileImage: "/images/profile.png",
+  // Linked GitHub repository URL for the build-time footer commit chip
+  repoUrl: "https://github.com/huzaifa-pk/portfolio",
+  // Pre-baked rim-light transparent WebP cutout (updated by `npm run remove-bg`)
+  profileImage: "/images/profile-cutout.webp",
   profileAlt: "Portrait of Muhammad Huzaifa",
   // Natural photo used on the printable /cv page
   cvPhoto: "/images/profile-original.jpg",
   cvPath: "/Muhammad_Huzaifa_CV.pdf",
   cvFilename: "Muhammad_Huzaifa_CV.pdf",
+  // Set to false to disable the desktop Cyber Neon custom cursor
+  customCursor: true,
   email: "muhammadhuzaifaaw@gmail.com",
   closingLine:
     "Open to meaningful collaborations, technology projects, internships, academic opportunities, and professional connections.",

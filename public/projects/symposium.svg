@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b0512"/>
-      <stop offset="50%" stop-color="#1b0824"/>
-      <stop offset="100%" stop-color="#0d0b1f"/>
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="50%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
     </linearGradient>
     <radialGradient id="g1" cx="0.5" cy="0.42" r="0.52">
-      <stop offset="0%" stop-color="#FF2BD6" stop-opacity="0.42"/>
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.42"/>
       <stop offset="65%" stop-color="#A855F7" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="ribbon" x1="330" y1="80" x2="470" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#FF2BD6"/>
-      <stop offset="55%" stop-color="#E879F9"/>
+      <stop offset="0%" stop-color="#A855F7"/>
+      <stop offset="55%" stop-color="#A855F7"/>
       <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
   <rect width="800" height="500" fill="url(#g1)"/>
-  <ellipse cx="400" cy="220" rx="220" ry="118" stroke="#FF2BD6" stroke-opacity="0.22" stroke-width="1.5"/>
+  <ellipse cx="400" cy="220" rx="220" ry="118" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1.5"/>
   <ellipse cx="400" cy="220" rx="165" ry="86" stroke="#A855F7" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 8"/>
   <path d="M400 100C362 100 342 132 350 170C358 210 398 258 446 318M400 100C438 100 458 132 450 170C442 210 402 258 354 318" stroke="url(#ribbon)" stroke-width="20" stroke-linecap="round" opacity="0.92"/>
-  <circle cx="400" cy="148" r="14" fill="#0b0512" stroke="#00F0FF" stroke-width="3" opacity="0.85"/>
-  <text x="400" y="392" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1.5">AWARENESS SYMPOSIUM 2026</text>
-  <text x="400" y="426" text-anchor="middle" fill="#F0ABFC" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3.5" opacity="0.88">150+ STUDENTS · 20 FACULTY · PAF-IAST</text>
+  <circle cx="400" cy="148" r="14" fill="#09090B" stroke="#22D3EE" stroke-width="3" opacity="0.85"/>
+  <text x="400" y="392" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1.5">AWARENESS SYMPOSIUM 2026</text>
+  <text x="400" y="426" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="3.5" opacity="0.88">150+ STUDENTS · 20 FACULTY · PAF-IAST</text>
 </svg>

@@ -1,54 +1,60 @@
 import { execSync } from "node:child_process";
 import type { NextConfig } from "next";
+import bundleAnalyzer from "@next/bundle-analyzer";
 
-function readGitCommitDate(): string {
+const withBundleAnalyzer = bundleAnalyzer({
+  enabled: process.env.ANALYZE === "true",
+});
+
+function execGit(cmd: string): string {
   try {
-    const out = execSync("git log -1 --format=%cI", {
-      stdio: ["ignore", "pipe", "ignore"],
-    })
+    return execSync(cmd, { stdio: ["ignore", "pipe", "ignore"] })
       .toString()
       .trim();
-    if (out) return out;
   } catch {
-    // Not a git repository yet — fall back to build timestamp
+    return "";
   }
-  return new Date().toISOString();
 }
 
-function readGitHubRepo(): string {
-  if (process.env.GITHUB_REPO?.trim()) {
-    return process.env.GITHUB_REPO.trim();
-  }
-  if (
-    process.env.VERCEL_GIT_REPO_OWNER?.trim() &&
-    process.env.VERCEL_GIT_REPO_SLUG?.trim()
-  ) {
-    return `${process.env.VERCEL_GIT_REPO_OWNER.trim()}/${process.env.VERCEL_GIT_REPO_SLUG.trim()}`;
-  }
-  try {
-    const remote = execSync("git remote get-url origin", {
-      stdio: ["ignore", "pipe", "ignore"],
-    })
-      .toString()
-      .trim();
-    const match = remote.match(/github\.com[:/]([^/]+\/[^/.]+?)(?:\.git)?$/i);
-    if (match?.[1]) return match[1];
-  } catch {
-    // No git remote configured yet
-  }
-  return "";
+function resolveCommitMeta(): {
+  shortSha: string;
+  fullSha: string;
+  lastUpdated: string;
+} {
+  const fullSha =
+    process.env.VERCEL_GIT_COMMIT_SHA?.trim() || execGit("git rev-parse HEAD");
+  const shortSha = fullSha
+    ? fullSha.slice(0, 7)
+    : execGit("git rev-parse --short HEAD");
+
+  const isoDate =
+    execGit("git log -1 --format=%cI") || new Date().toISOString();
+  const parsed = new Date(isoDate);
+  const lastUpdated = Number.isNaN(parsed.getTime())
+    ? ""
+    : new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      }).format(parsed);
+
+  return { shortSha, fullSha, lastUpdated };
 }
+
+const { shortSha, fullSha, lastUpdated } = resolveCommitMeta();
 
 const nextConfig: NextConfig = {
   env: {
-    NEXT_PUBLIC_GIT_COMMIT_DATE: readGitCommitDate(),
-    NEXT_PUBLIC_GITHUB_REPO: readGitHubRepo(),
+    NEXT_PUBLIC_COMMIT_SHA: shortSha,
+    NEXT_PUBLIC_COMMIT_FULL_SHA: fullSha,
+    NEXT_PUBLIC_LAST_UPDATED: lastUpdated,
   },
   images: {
+    formats: ["image/avif", "image/webp"],
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 };
 
-export default nextConfig;
+export default withBundleAnalyzer(nextConfig);

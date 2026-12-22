@@ -267,6 +267,14 @@ async function main() {
 
   runSubstep("--segment");
   runSubstep("--postprocess");
+  const bake = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "bake-portrait.mjs")],
+    { stdio: "inherit", cwd: ROOT },
+  );
+  if (bake.status !== 0) {
+    process.exit(bake.status ?? 1);
+  }
 }
 
 main().catch((err) => {

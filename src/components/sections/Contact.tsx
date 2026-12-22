@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Check,
   CheckCircle2,
@@ -18,6 +17,7 @@ import {
 } from "lucide-react";
 import GlassCard from "@/components/ui/GlassCard";
 import NeonButton from "@/components/ui/NeonButton";
+import SectionHeader from "@/components/ui/SectionHeader";
 import { siteConfig, type SocialLink } from "@/data/siteConfig";
 
 const socialIcons: Record<SocialLink["id"], LucideIcon> = {
@@ -31,7 +31,7 @@ interface FormValues {
   name: string;
   email: string;
   message: string;
-  website: string; // Honeypot field for bots
+  website: string;
 }
 
 interface FormErrors {
@@ -43,7 +43,6 @@ interface FormErrors {
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function Contact() {
-  const prefersReducedMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
 
   const [values, setValues] = useState<FormValues>({
@@ -61,8 +60,6 @@ export default function Contact() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
     } catch {
       const textarea = document.createElement("textarea");
       textarea.value = siteConfig.email;
@@ -73,9 +70,9 @@ export default function Contact() {
       textarea.select();
       document.execCommand("copy");
       document.body.removeChild(textarea);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2400);
     }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2400);
   };
 
   const validate = (): FormErrors => {
@@ -98,9 +95,7 @@ export default function Contact() {
     setErrors(validationErrors);
     setServerMessage("");
 
-    if (Object.keys(validationErrors).length > 0) {
-      return;
-    }
+    if (Object.keys(validationErrors).length > 0) return;
 
     setStatus("submitting");
 
@@ -144,48 +139,34 @@ export default function Contact() {
     }
   };
 
-  const inputBaseClass =
-    "w-full rounded-xl border border-white/14 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder-slate-500 backdrop-blur-md transition-all duration-200 focus:border-[#00F0FF]/60 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-[#00F0FF]/25";
+  const inputClass =
+    "glass-input min-h-[44px] w-full rounded-[12px] px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder-[var(--text-muted)] transition-[border-color,background-color] duration-200 focus:outline-none focus:ring-2 focus:ring-[#22D3EE]/25";
 
   return (
     <section
       aria-label="Contact information and message form"
-      className="mx-auto flex w-full max-w-6xl flex-col gap-10"
+      className="flex flex-col gap-10"
     >
-      {/* Header */}
-      <div className="text-center md:text-left">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#00F0FF]">
-          Let&apos;s Connect
-        </p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          <span className="text-neon-gradient">Get in Touch</span>
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          {siteConfig.closingLine}
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="Let's Connect"
+        title="Get in Touch"
+        description={siteConfig.closingLine}
+      />
 
-      {/* 2-Column Layout */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left: Social Links, Copy Email & Download CV */}
-        <motion.div
-          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
-          animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.42 }}
-          className="flex flex-col gap-5 lg:col-span-5"
-        >
-          <GlassCard rounded="3xl" className="flex flex-col gap-5 p-6">
+        <div className="lg:col-span-5">
+          <GlassCard className="flex h-full flex-col gap-5 p-6">
             <div>
-              <h3 className="font-display text-xl font-bold text-white">
+              <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 Direct Channels
               </h3>
-              <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-400">
-                <MapPin className="h-3.5 w-3.5 text-[#00F0FF]" />
+              <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" strokeWidth={1.75} />
                 {siteConfig.location}
               </p>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2.5">
               {siteConfig.socials.map((social) => {
                 const Icon = socialIcons[social.id];
                 return (
@@ -195,16 +176,16 @@ export default function Contact() {
                     target={social.external ? "_blank" : undefined}
                     rel={social.external ? "noopener noreferrer" : undefined}
                     aria-label={`${social.label}: ${social.handle}`}
-                    className="group flex items-center gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 transition-all duration-300 hover:border-[#00F0FF]/40 hover:bg-white/[0.06] hover:shadow-[0_0_16px_rgba(0,240,255,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                    className="glass-faux-chip flex min-h-[56px] items-center gap-3 rounded-[12px] px-4 py-3 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
                   >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/14 bg-gradient-to-br from-[#00F0FF]/12 to-[#8B5CF6]/12 text-[#00F0FF] transition-transform duration-300 group-hover:scale-105 group-hover:text-white">
-                      <Icon className="h-4 w-4" />
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] border border-white/[0.08] bg-white/[0.04] text-[var(--accent)]">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-medium text-slate-400">
+                      <p className="text-xs text-[var(--text-muted)]">
                         {social.label}
                       </p>
-                      <p className="truncate text-sm font-semibold text-white">
+                      <p className="truncate text-sm font-medium text-[var(--text-primary)]">
                         {social.handle}
                       </p>
                     </div>
@@ -213,38 +194,23 @@ export default function Contact() {
               })}
             </div>
 
-            {/* Copy Email + Download CV */}
-            <div className="flex flex-col gap-3 border-t border-white/10 pt-4">
+            <div className="mt-auto flex flex-col gap-2.5 border-t border-[var(--border)] pt-4">
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex w-full items-center justify-center gap-2 rounded-full border border-[#A855F7]/35 bg-[#A855F7]/[0.09] px-5 py-2.5 text-sm font-medium text-purple-100 transition-all duration-300 hover:border-[#00F0FF]/55 hover:bg-[#00F0FF]/12 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF]"
+                className="glass-faux-chip flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full px-5 text-sm font-medium text-[var(--text-primary)] transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[var(--border-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE]"
               >
-                <AnimatePresence mode="wait" initial={false}>
-                  {copied ? (
-                    <motion.span
-                      key="copied"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      className="inline-flex items-center gap-2 text-[#00F0FF]"
-                    >
-                      <Check className="h-4 w-4" />
-                      <span>Copied!</span>
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="copy"
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.9 }}
-                      className="inline-flex items-center gap-2"
-                    >
-                      <Copy className="h-4 w-4" />
-                      <span>Copy Email Address</span>
-                    </motion.span>
-                  )}
-                </AnimatePresence>
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} />
+                    <span className="text-[var(--accent)]">Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4" strokeWidth={1.75} />
+                    <span>Copy Email Address</span>
+                  </>
+                )}
               </button>
 
               <NeonButton
@@ -254,27 +220,24 @@ export default function Contact() {
                 download={siteConfig.cvFilename}
                 className="w-full"
               >
-                <Download className="h-4 w-4 text-[#00F0FF]" />
+                <Download className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} />
                 <span>Download CV (PDF)</span>
               </NeonButton>
             </div>
           </GlassCard>
-        </motion.div>
+        </div>
 
-        {/* Right: Contact Form */}
-        <motion.div
-          initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
-          animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.08 }}
-          className="lg:col-span-7"
-        >
-          <GlassCard rounded="3xl" className="p-6 sm:p-8">
-            <h3 className="font-display text-xl font-bold text-white">
+        <div className="lg:col-span-7">
+          <GlassCard variant="glass-3" className="h-full p-6 sm:p-8">
+            <h3 className="font-display text-xl font-semibold text-[var(--text-primary)]">
               Send a Message
             </h3>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">
               Messages are sent directly to{" "}
-              <span className="text-slate-200">{siteConfig.email}</span>.
+              <span className="text-[var(--text-primary)]">
+                {siteConfig.email}
+              </span>
+              .
             </p>
 
             <form
@@ -282,7 +245,6 @@ export default function Contact() {
               noValidate
               className="mt-6 flex flex-col gap-5"
             >
-              {/* Hidden honeypot field (spam protection) */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="contact-website">Leave this field blank</label>
                 <input
@@ -302,7 +264,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300"
+                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]"
                   >
                     Name
                   </label>
@@ -322,15 +284,13 @@ export default function Contact() {
                     aria-describedby={
                       errors.name ? "contact-name-error" : undefined
                     }
-                    className={`${inputBaseClass} ${
-                      errors.name ? "border-fuchsia-400/70" : ""
-                    }`}
+                    className={inputClass}
                   />
                   {errors.name && (
                     <p
                       id="contact-name-error"
                       role="alert"
-                      className="mt-1.5 text-xs text-fuchsia-300"
+                      className="mt-1.5 text-xs text-[var(--accent)]"
                     >
                       {errors.name}
                     </p>
@@ -340,7 +300,7 @@ export default function Contact() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300"
+                    className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]"
                   >
                     Email
                   </label>
@@ -360,15 +320,13 @@ export default function Contact() {
                     aria-describedby={
                       errors.email ? "contact-email-error" : undefined
                     }
-                    className={`${inputBaseClass} ${
-                      errors.email ? "border-fuchsia-400/70" : ""
-                    }`}
+                    className={inputClass}
                   />
                   {errors.email && (
                     <p
                       id="contact-email-error"
                       role="alert"
-                      className="mt-1.5 text-xs text-fuchsia-300"
+                      className="mt-1.5 text-xs text-[var(--accent)]"
                     >
                       {errors.email}
                     </p>
@@ -379,7 +337,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-slate-300"
+                  className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-[var(--text-secondary)]"
                 >
                   Message
                 </label>
@@ -398,51 +356,38 @@ export default function Contact() {
                   aria-describedby={
                     errors.message ? "contact-message-error" : undefined
                   }
-                  className={`${inputBaseClass} resize-y ${
-                    errors.message ? "border-fuchsia-400/70" : ""
-                  }`}
+                  className={`${inputClass} resize-y`}
                 />
                 {errors.message && (
                   <p
                     id="contact-message-error"
                     role="alert"
-                    className="mt-1.5 text-xs text-fuchsia-300"
+                    className="mt-1.5 text-xs text-[var(--accent)]"
                   >
                     {errors.message}
                   </p>
                 )}
               </div>
 
-              {/* Status Feedback */}
-              <AnimatePresence mode="wait">
-                {status === "success" && (
-                  <motion.div
-                    key="success"
-                    role="status"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="flex items-center gap-2.5 rounded-xl border border-[#00F0FF]/35 bg-[#00F0FF]/[0.08] px-4 py-3 text-sm text-cyan-100"
-                  >
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00F0FF]" />
-                    <span>{serverMessage}</span>
-                  </motion.div>
-                )}
-                {status === "error" && (
-                  <motion.div
-                    key="error"
-                    role="alert"
-                    initial={{ opacity: 0, y: 8 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className="rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/10 px-4 py-3 text-sm text-fuchsia-100"
-                  >
-                    {serverMessage}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {status === "success" && (
+                <div
+                  role="status"
+                  className="flex items-center gap-2.5 rounded-[12px] border border-[rgba(34,211,238,0.3)] bg-[rgba(34,211,238,0.08)] px-4 py-3 text-sm text-[var(--text-primary)]"
+                >
+                  <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" strokeWidth={1.75} />
+                  <span>{serverMessage}</span>
+                </div>
+              )}
 
-              {/* Action Buttons */}
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className="rounded-[12px] border border-[var(--border-hover)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--text-secondary)]"
+                >
+                  {serverMessage}
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <NeonButton
                   type="submit"
@@ -453,12 +398,12 @@ export default function Contact() {
                 >
                   {status === "submitting" ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <Loader2 className="h-4 w-4 animate-spin" strokeWidth={1.75} />
                       <span>Sending...</span>
                     </>
                   ) : (
                     <>
-                      <Send className="h-4 w-4" />
+                      <Send className="h-4 w-4" strokeWidth={1.75} />
                       <span>Send Message</span>
                     </>
                   )}
@@ -469,13 +414,13 @@ export default function Contact() {
                   size="lg"
                   href={`mailto:${siteConfig.email}?subject=Portfolio%20Inquiry`}
                 >
-                  <Mail className="h-4 w-4 text-[#00F0FF]" />
+                  <Mail className="h-4 w-4 text-[var(--accent)]" strokeWidth={1.75} />
                   <span>Open Email App</span>
                 </NeonButton>
               </div>
             </form>
           </GlassCard>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

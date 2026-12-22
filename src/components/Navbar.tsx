@@ -1,7 +1,7 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState, type KeyboardEvent } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import {
   Briefcase,
   FolderKanban,
@@ -17,6 +17,7 @@ import { siteConfig, type TabId } from "@/data/siteConfig";
 interface NavbarProps {
   activeTab: TabId;
   onTabChange: (tab: TabId) => void;
+  onTabPrefetch?: (tab: TabId) => void;
 }
 
 const tabIcons: Record<TabId, LucideIcon> = {
@@ -29,8 +30,22 @@ const tabIcons: Record<TabId, LucideIcon> = {
   contact: Mail,
 };
 
-export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+export default function Navbar({
+  activeTab,
+  onTabChange,
+  onTabPrefetch,
+}: NavbarProps) {
   const prefersReducedMotion = useReducedMotion();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 36);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const tabs = siteConfig.tabs;
@@ -51,15 +66,20 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
   };
 
   return (
-    <motion.header
-      initial={prefersReducedMotion ? undefined : { opacity: 0, y: -14 }}
-      animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      className="fixed left-1/2 top-3 z-50 w-fit max-w-[calc(100vw-0.75rem)] -translate-x-1/2 sm:top-5"
+    <m.header
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: EASE }}
+      className={`fixed left-1/2 z-[var(--z-navbar)] w-fit max-w-[calc(100vw-1rem)] -translate-x-1/2 transition-[top,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        scrolled ? "top-2 scale-[0.97]" : "top-3 scale-100 sm:top-4"
+      }`}
     >
       <nav
         aria-label="Primary navigation"
-        className="rounded-full border border-white/14 bg-[#0A0A0F]/75 p-1 shadow-[0_0_16px_rgba(0,240,255,0.10),0_0_30px_rgba(139,92,246,0.09)] backdrop-blur-xl sm:p-1.5"
+        data-glass-essential="true"
+        className={`glass-2 rounded-full p-1 transition-[border-color] duration-200 ${
+          scrolled ? "border-white/[0.14]" : ""
+        }`}
       >
         <div
           role="tablist"
@@ -82,42 +102,35 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
                 aria-label={tab.label}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => onTabChange(tab.id)}
-                className={`relative flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F0FF] sm:px-3 sm:py-2 md:px-3.5 md:text-[13px] ${
+                onMouseEnter={() => onTabPrefetch?.(tab.id)}
+                onFocus={() => onTabPrefetch?.(tab.id)}
+                className={`relative flex min-h-[40px] min-w-[40px] items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] sm:min-h-[38px] sm:px-3.5 sm:text-[13px] ${
                   isActive
-                    ? "text-white"
-                    : "text-slate-400 hover:text-slate-100"
+                    ? "text-[var(--text-primary)]"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 }`}
               >
                 {isActive && (
-                  <>
-                    <motion.span
-                      layoutId="activeTabPill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 -z-10 rounded-full border border-[#00F0FF]/35 bg-gradient-to-r from-[#00F0FF]/14 via-[#8B5CF6]/14 to-[#A855F7]/12 shadow-[0_0_14px_rgba(0,240,255,0.18)]"
-                    />
-                    <motion.span
-                      layoutId="activeTabUnderline"
-                      transition={{
-                        type: "spring",
-                        stiffness: 400,
-                        damping: 30,
-                      }}
-                      className="pointer-events-none absolute inset-x-2.5 -bottom-[1px] h-[2px] rounded-full bg-gradient-to-r from-[#00F0FF] via-[#8B5CF6] to-[#C084FC] opacity-90 shadow-[0_0_8px_rgba(0,240,255,0.6)] sm:inset-x-3"
-                    />
-                  </>
+                  <m.span
+                    layoutId="activeTabPill"
+                    transition={
+                      prefersReducedMotion
+                        ? { duration: 0 }
+                        : { duration: 0.28, ease: EASE }
+                    }
+                    className="absolute inset-0 -z-10 rounded-full border border-[rgba(34,211,238,0.40)] bg-[rgba(34,211,238,0.12)] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                  />
                 )}
 
                 <Icon
-                  className={`h-4 w-4 shrink-0 md:h-[15px] md:w-[15px] ${
-                    isActive ? "text-[#00F0FF]" : "text-slate-400"
+                  className={`h-4 w-4 shrink-0 ${
+                    isActive
+                      ? "text-[var(--accent)]"
+                      : "text-[var(--text-muted)]"
                   }`}
+                  strokeWidth={1.75}
                 />
-                {/* Compact mobile: show label on active tab only to guarantee zero overflow across 7 tabs */}
-                <span className={isActive ? "inline" : "hidden sm:inline"}>
+                <span className={isActive ? "inline" : "hidden md:inline"}>
                   {tab.label}
                 </span>
               </button>
@@ -125,6 +138,6 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
           })}
         </div>
       </nav>
-    </motion.header>
+    </m.header>
   );
 }

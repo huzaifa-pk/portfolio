@@ -6,7 +6,7 @@ export interface ExperienceEntry {
   period: string;
   summary: string;
   tags: string[];
-  accent: "cyan" | "violet";
+  accent: "cyan" | "neutral";
 }
 
 export interface CertificationEntry {
@@ -45,7 +45,7 @@ export const professionalExperience: ExperienceEntry[] = [
     summary:
       "Assisted with client outreach, partnership research, relationship management, and proposal preparation to support business growth efforts.",
     tags: ["Business Development", "Client Relations", "Research"],
-    accent: "violet",
+    accent: "neutral",
   },
 ];
 

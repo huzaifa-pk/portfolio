@@ -5,26 +5,36 @@ import { useReducedMotion } from "framer-motion";
 
 interface TypingRolesProps {
   roles: string[];
+  active?: boolean;
   className?: string;
 }
 
 export default function TypingRoles({
   roles,
+  active = true,
   className = "",
 }: TypingRolesProps) {
   const prefersReducedMotion = useReducedMotion();
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayed, setDisplayed] = useState(roles[0] ?? "");
   const [isDeleting, setIsDeleting] = useState(false);
+  const [tabHidden, setTabHidden] = useState(false);
 
   useEffect(() => {
-    if (prefersReducedMotion || roles.length === 0) return;
+    const onVisibility = () => setTabHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !active || tabHidden || roles.length === 0) return;
 
     const currentRole = roles[roleIndex] ?? "";
     let timeoutId: number;
 
     if (!isDeleting && displayed === currentRole) {
-      timeoutId = window.setTimeout(() => setIsDeleting(true), 1900);
+      timeoutId = window.setTimeout(() => setIsDeleting(true), 2100);
     } else if (isDeleting && displayed === "") {
       timeoutId = window.setTimeout(() => {
         setIsDeleting(false);
@@ -34,18 +44,20 @@ export default function TypingRoles({
       const nextLength = isDeleting
         ? displayed.length - 1
         : displayed.length + 1;
-      const delay = isDeleting ? 34 : 62;
+      const delay = isDeleting ? 34 : 60;
       timeoutId = window.setTimeout(() => {
         setDisplayed(currentRole.slice(0, nextLength));
       }, delay);
     }
 
     return () => window.clearTimeout(timeoutId);
-  }, [displayed, isDeleting, prefersReducedMotion, roleIndex, roles]);
+  }, [active, displayed, isDeleting, prefersReducedMotion, roleIndex, roles, tabHidden]);
 
   if (prefersReducedMotion) {
     return (
-      <p className={`font-display text-base font-medium text-cyan-200 sm:text-lg ${className}`}>
+      <p
+        className={`font-display text-lg font-medium text-[var(--accent)] sm:text-xl ${className}`}
+      >
         {roles.join(" · ")}
       </p>
     );
@@ -54,12 +66,13 @@ export default function TypingRoles({
   return (
     <p
       aria-label={roles.join(", ")}
-      className={`inline-flex min-h-[1.75rem] items-center font-display text-base font-medium text-cyan-200 sm:text-lg ${className}`}
+      data-paused={!active || tabHidden ? "true" : "false"}
+      className={`inline-flex min-h-[1.75rem] items-center font-display text-lg font-medium text-[var(--accent)] sm:text-xl ${className}`}
     >
       <span>{displayed}</span>
       <span
         aria-hidden="true"
-        className="ml-0.5 inline-block h-[1.1em] w-[2px] animate-pulse bg-[#00F0FF]"
+        className="animate-cursor-blink ml-0.5 inline-block h-[1.05em] w-[2px] bg-[var(--accent)]"
       />
     </p>
   );

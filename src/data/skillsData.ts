@@ -1,4 +1,4 @@
-export type SkillAccent = "cyan" | "purple" | "magenta";
+export type SkillAccent = "cyan" | "neutral";
 
 export interface SkillCategory {
   id: string;
@@ -13,7 +13,7 @@ export interface LanguageItem {
   name: string;
   proficiency: string;
   badge: string;
-  level: number; // 0-100 visual bar
+  level: number;
   accent: SkillAccent;
 }
 
@@ -29,7 +29,7 @@ export interface HobbyItem {
  * ============================================================
  * SKILLS, LANGUAGES & HOBBIES DATA — EDIT HERE
  * ============================================================
- * Experience and Education timelines now live in:
+ * Experience and Education timelines live in:
  *   src/data/experienceData.ts  &  src/data/educationData.ts
  */
 export const skillCategories: SkillCategory[] = [
@@ -37,7 +37,7 @@ export const skillCategories: SkillCategory[] = [
     id: "technical",
     title: "Core Software Engineering & Coursework",
     subtitle:
-      "Academic foundations in software systems, design, and engineering principles",
+      "Academic foundations in software systems, design, and engineering principles.",
     accent: "cyan",
     skills: [
       "Object-Oriented Programming (OOP)",
@@ -52,8 +52,9 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "management",
     title: "Project Management & Leadership",
-    subtitle: "Planning, team coordination, events, and community initiatives",
-    accent: "purple",
+    subtitle:
+      "Planning, team coordination, events, and community initiatives.",
+    accent: "neutral",
     skills: [
       "Project Planning & Coordination",
       "Team Leadership",
@@ -67,8 +68,8 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "professional",
     title: "Professional Competencies",
-    subtitle: "Communication, collaboration, and analytical problem solving",
-    accent: "magenta",
+    subtitle: "Communication, collaboration, and analytical problem solving.",
+    accent: "neutral",
     skills: [
       "Communication",
       "Problem Solving",
@@ -95,7 +96,7 @@ export const languagesData: LanguageItem[] = [
     proficiency: "Mother tongue",
     badge: "Native",
     level: 100,
-    accent: "purple",
+    accent: "cyan",
   },
   {
     id: "english",
@@ -103,7 +104,7 @@ export const languagesData: LanguageItem[] = [
     proficiency: "Upper Intermediate (Professional Working)",
     badge: "B2",
     level: 78,
-    accent: "cyan",
+    accent: "neutral",
   },
 ];
 
@@ -120,7 +121,7 @@ export const hobbiesData: HobbyItem[] = [
     title: "Book Reading",
     description: "Exploring ideas across technology, leadership, and stories.",
     icon: "reading",
-    accent: "purple",
+    accent: "neutral",
   },
   {
     id: "adventurer",
@@ -134,6 +135,6 @@ export const hobbiesData: HobbyItem[] = [
     title: "Event Management",
     description: "Planning experiences that bring people and ideas together.",
     icon: "events",
-    accent: "purple",
+    accent: "neutral",
   },
 ];

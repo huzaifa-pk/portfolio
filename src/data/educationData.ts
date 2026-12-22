@@ -5,7 +5,7 @@ export interface EducationEntry {
   period: string;
   status: string;
   coursework?: string[];
-  accent: "cyan" | "violet";
+  accent: "cyan" | "neutral";
 }
 
 /**
@@ -36,6 +36,6 @@ export const educationItems: EducationEntry[] = [
     degree: "KG to HSSC",
     period: "Completed",
     status: "Graduated",
-    accent: "violet",
+    accent: "neutral",
   },
 ];

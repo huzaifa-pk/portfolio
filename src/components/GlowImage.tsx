@@ -1,5 +1,7 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
-import type { ReactNode } from "react";
 
 interface GlowImageProps {
   src: string;
@@ -9,19 +11,14 @@ interface GlowImageProps {
   fill?: boolean;
   priority?: boolean;
   sizes?: string;
-  rounded?: "2xl" | "3xl";
   className?: string;
   imageClassName?: string;
   overlay?: ReactNode;
 }
 
-/**
- * GLOBAL IMAGE RULE (refined, toned-down glow):
- * Every rectangular image on the site uses GlowImage to guarantee:
- * 1. Rounded corners (`rounded-2xl` or `rounded-3xl`)
- * 2. Subtle cyan/violet neon glow box-shadow
- * 3. Smooth hover glow intensification
- */
+const DARK_BLUR_DATA_URL =
+  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOCIgaGVpZ2h0PSI4IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSI4IiBoZWlnaHQ9IjgiIGZpbGw9IiMxODE4MUIiLz48L3N2Zz4=";
+
 export default function GlowImage({
   src,
   alt,
@@ -30,25 +27,43 @@ export default function GlowImage({
   fill = false,
   priority = false,
   sizes,
-  rounded = "2xl",
   className = "",
   imageClassName = "",
   overlay,
 }: GlowImageProps) {
-  const radiusClass = rounded === "3xl" ? "rounded-3xl" : "rounded-2xl";
+  const isDataUri = src.startsWith("data:");
+  const isSvg = src.endsWith(".svg") || isDataUri;
+  const [loaded, setLoaded] = useState(isSvg);
+
+  const revealClass = loaded
+    ? "opacity-100 scale-100"
+    : "opacity-0 scale-[1.03]";
 
   return (
     <div
-      className={`group/glow relative overflow-hidden border border-white/12 bg-[#0A0A0F] ${radiusClass} shadow-[0_0_14px_rgba(0,240,255,0.13),0_0_26px_rgba(139,92,246,0.10)] transition-all duration-300 hover:border-[#00F0FF]/40 hover:shadow-[0_0_20px_rgba(0,240,255,0.24),0_0_38px_rgba(139,92,246,0.18)] ${className}`}
+      className={`group/img glass-hover-ring relative overflow-hidden rounded-[12px] border border-[var(--glass-2-border)] bg-white/[0.03] transition-[border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[var(--border-hover)] ${className}`}
     >
-      {fill ? (
+      {isDataUri ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          loading={priority ? "eager" : "lazy"}
+          className={`block ${
+            fill ? "h-full w-full" : "h-auto w-full"
+          } object-cover transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/img:scale-[1.02] ${imageClassName}`}
+        />
+      ) : fill ? (
         <Image
           src={src}
           alt={alt}
           fill
           priority={priority}
           sizes={sizes ?? "(max-width: 768px) 100vw, 50vw"}
-          className={`object-cover transition-transform duration-500 ease-out group-hover/glow:scale-[1.03] ${imageClassName}`}
+          placeholder={isSvg ? "empty" : "blur"}
+          blurDataURL={isSvg ? undefined : DARK_BLUR_DATA_URL}
+          onLoad={() => setLoaded(true)}
+          className={`object-cover transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/img:scale-[1.02] ${revealClass} ${imageClassName}`}
         />
       ) : (
         <Image
@@ -57,8 +72,13 @@ export default function GlowImage({
           width={width ?? 800}
           height={height ?? 600}
           priority={priority}
-          sizes={sizes ?? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"}
-          className={`block h-auto w-full object-cover transition-transform duration-500 ease-out group-hover/glow:scale-[1.03] ${imageClassName}`}
+          sizes={
+            sizes ?? "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          }
+          placeholder={isSvg ? "empty" : "blur"}
+          blurDataURL={isSvg ? undefined : DARK_BLUR_DATA_URL}
+          onLoad={() => setLoaded(true)}
+          className={`block h-auto w-full object-cover transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/img:scale-[1.02] ${revealClass} ${imageClassName}`}
         />
       )}
       {overlay}

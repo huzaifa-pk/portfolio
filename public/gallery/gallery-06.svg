@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 520" width="700" height="520" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="700" y2="520" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#050b16"/><stop offset="55%" stop-color="#0d1128"/><stop offset="100%" stop-color="#170822"/>
+      <stop offset="0%" stop-color="#09090B"/><stop offset="55%" stop-color="#18181B"/><stop offset="100%" stop-color="#18181B"/>
     </linearGradient>
-    <radialGradient id="g1" cx="0.7" cy="0.35" r="0.58"><stop offset="0%" stop-color="#00F0FF" stop-opacity="0.4"/><stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g1" cx="0.7" cy="0.35" r="0.58"><stop offset="0%" stop-color="#22D3EE" stop-opacity="0.4"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
     <linearGradient id="ln" x1="80" y1="80" x2="620" y2="440" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00F0FF"/><stop offset="100%" stop-color="#A855F7"/>
+      <stop offset="0%" stop-color="#22D3EE"/><stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
   <rect width="700" height="520" fill="url(#bg)"/>
   <rect width="700" height="520" fill="url(#g1)"/>
-  <rect x="110" y="95" width="480" height="240" rx="22" fill="#FFFFFF" fill-opacity="0.04" stroke="url(#ln)" stroke-width="2"/>
-  <circle cx="150" cy="128" r="7" fill="#FF2BD6"/>
+  <rect x="110" y="95" width="480" height="240" rx="22" fill="#F4F4F5" fill-opacity="0.04" stroke="url(#ln)" stroke-width="2"/>
+  <circle cx="150" cy="128" r="7" fill="#A855F7"/>
   <circle cx="176" cy="128" r="7" fill="#A855F7"/>
-  <circle cx="202" cy="128" r="7" fill="#00F0FF"/>
-  <path d="M160 190L205 225L160 260" stroke="#00F0FF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="202" cy="128" r="7" fill="#22D3EE"/>
+  <path d="M160 190L205 225L160 260" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
   <rect x="235" y="250" width="120" height="10" rx="5" fill="#A855F7" fill-opacity="0.8"/>
-  <rect x="235" y="210" width="220" height="10" rx="5" fill="#00F0FF" fill-opacity="0.45"/>
-  <text x="350" y="405" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Developer Workshop</text>
-  <text x="350" y="440" text-anchor="middle" fill="#00F0FF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="4">GALLERY 06 · GDGoC PAF-IAST</text>
+  <rect x="235" y="210" width="220" height="10" rx="5" fill="#22D3EE" fill-opacity="0.45"/>
+  <text x="350" y="405" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Developer Workshop</text>
+  <text x="350" y="440" text-anchor="middle" fill="#22D3EE" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="4">GALLERY 06 · GDGoC PAF-IAST</text>
 </svg>

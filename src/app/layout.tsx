@@ -4,12 +4,14 @@ import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-inter",
   display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   variable: "--font-space-grotesk",
   display: "swap",
 });
@@ -45,7 +47,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${inter.variable} ${spaceGrotesk.variable}`}
     >
-      <body className="min-h-screen overflow-x-hidden bg-[#050505] font-sans text-slate-100 antialiased selection:bg-[#00F0FF]/30 selection:text-cyan-100">
+      <body className="min-h-screen overflow-x-clip bg-[var(--bg)] font-sans text-[var(--text-primary)] antialiased selection:bg-[#22D3EE]/25 selection:text-[#F4F4F5]">
         {children}
       </body>
     </html>

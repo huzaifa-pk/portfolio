@@ -4,7 +4,7 @@ export interface VolunteerRole {
   organization: string;
   period: string;
   summary: string;
-  accent: "cyan" | "violet";
+  accent: "cyan" | "neutral";
 }
 
 export interface ImpactCard {
@@ -48,7 +48,7 @@ export const volunteerTimeline: VolunteerRole[] = [
     period: "January 2025 – January 2026",
     summary:
       "Managed internal governance, volunteer scheduling, event documentation, and cross-wing administrative coordination.",
-    accent: "violet",
+    accent: "neutral",
   },
   {
     id: "gdgoc-colead",
@@ -66,7 +66,7 @@ export const volunteerTimeline: VolunteerRole[] = [
     period: "November 2025 – June 2026",
     summary:
       "Directed operational execution, logistics, partner coordination, and team delivery for developer events and chapter activities.",
-    accent: "violet",
+    accent: "neutral",
   },
   {
     id: "paf-iast-ambassador",

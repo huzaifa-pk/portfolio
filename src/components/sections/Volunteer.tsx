@@ -1,46 +1,37 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  animate,
-  motion,
-  useInView,
-  useReducedMotion,
-} from "framer-motion";
-import {
-  Award,
-  CalendarDays,
-  HeartHandshake,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
+import { animate, useInView, useReducedMotion } from "framer-motion";
+import { Award, CalendarDays, HeartHandshake, Trophy } from "lucide-react";
 import Badge from "@/components/ui/Badge";
 import GlassCard from "@/components/ui/GlassCard";
+import SectionHeader from "@/components/ui/SectionHeader";
+import TimelineItem, { TimelineRail } from "@/components/ui/TimelineItem";
 import {
   fundraisingHighlight,
   volunteerImpactCards,
   volunteerTimeline,
 } from "@/data/volunteerData";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 function FundraisingCounter() {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.35 });
+  const isInView = useInView(ref, { once: true, amount: "some" });
   const prefersReducedMotion = useReducedMotion();
-  const [val, setVal] = useState(
-    prefersReducedMotion ? fundraisingHighlight.value : 0,
-  );
+  const [val, setVal] = useState(fundraisingHighlight.value);
+  const [pulsing, setPulsing] = useState(false);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
-    if (prefersReducedMotion) {
-      setVal(fundraisingHighlight.value);
-      return;
-    }
+    if (!isInView || hasAnimated.current || prefersReducedMotion) return;
+    hasAnimated.current = true;
 
     const controls = animate(0, fundraisingHighlight.value, {
-      duration: 1.6,
-      ease: [0.22, 1, 0.36, 1],
+      duration: 1.15,
+      ease: EASE,
       onUpdate: (latest) => setVal(latest),
+      onComplete: () => setPulsing(true),
     });
     return () => controls.stop();
   }, [isInView, prefersReducedMotion]);
@@ -48,149 +39,109 @@ function FundraisingCounter() {
   const formatted = val >= 1.95 ? "2" : val.toFixed(1);
 
   return (
-    <motion.div
-      ref={ref}
-      initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
-      animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <GlassCard
-        rounded="3xl"
-        tilt
-        className="border-[#00F0FF]/25 bg-gradient-to-br from-[#00F0FF]/[0.07] via-[#0A0A14]/70 to-[#8B5CF6]/[0.09] p-6 sm:p-8"
-      >
-        <div className="flex flex-col items-start justify-between gap-5 md:flex-row md:items-center">
+    <div ref={ref} className="relative">
+      {pulsing && !prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className="count-pulse-ring pointer-events-none absolute inset-0 rounded-[12px] border border-[var(--accent)]/60"
+        />
+      )}
+      <GlassCard variant="glass-3" className="p-6 sm:p-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#22D3EE]/[0.08] via-transparent to-[#A855F7]/[0.04]"
+        />
+        <div className="relative flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#00F0FF]/30 bg-[#00F0FF]/10 text-[#00F0FF]">
-              <HeartHandshake className="h-7 w-7" />
-            </div>
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border border-[rgba(34,211,238,0.28)] bg-[rgba(34,211,238,0.08)] text-[var(--accent)]">
+              <HeartHandshake className="h-6 w-6" strokeWidth={1.75} />
+            </span>
             <div>
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-200/90">
-                {fundraisingHighlight.label} · {fundraisingHighlight.period}
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                {fundraisingHighlight.label}
               </p>
-              <p className="mt-1.5 font-display text-3xl font-bold tracking-tight text-neon-gradient sm:text-4xl">
+              <p className="mt-1 font-display text-[32px] font-semibold leading-tight tracking-[-0.02em] text-[var(--accent)] sm:text-[40px]">
                 {fundraisingHighlight.prefix}
                 {formatted}
                 {fundraisingHighlight.suffix}
               </p>
-              <p className="mt-2 max-w-2xl text-sm text-slate-300">
+              <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                 {fundraisingHighlight.detail}
               </p>
             </div>
           </div>
 
-          <Badge accent="cyan" interactive={false} className="font-mono">
+          <Badge accent="cyan" className="font-mono">
             {fundraisingHighlight.period}
           </Badge>
         </div>
       </GlassCard>
-    </motion.div>
+    </div>
   );
 }
 
 export default function Volunteer() {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
     <section
       aria-label="Volunteer and community leadership"
-      className="mx-auto flex w-full max-w-6xl flex-col gap-12"
+      className="flex flex-col gap-12"
     >
-      {/* Header */}
-      <div className="text-center md:text-left">
-        <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#A855F7]">
-          Community &amp; Service
-        </p>
-        <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-          <span className="text-neon-gradient">Volunteer &amp; Leadership</span>
-        </h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-400 sm:text-base">
-          Student society leadership, community outreach, developer ecosystems,
-          and ambassador representation — kept distinct from professional work.
-        </p>
-      </div>
+      <SectionHeader
+        eyebrow="Community & Service"
+        title="Volunteer & Leadership"
+        description="Student society leadership, community outreach, developer ecosystems, and ambassador representation — kept distinct from professional work."
+      />
 
-      {/* Top Highlight Card */}
       <FundraisingCounter />
 
-      {/* Volunteer Timeline */}
+      {/* Leadership Timeline */}
       <div>
-        <h3 className="mb-6 flex items-center gap-2.5 font-display text-xl font-bold text-white sm:text-2xl">
-          <Sparkles className="h-5 w-5 text-[#00F0FF]" />
+        <h3 className="mb-6 flex items-center gap-2 font-display text-xl font-semibold text-[var(--text-primary)]">
+          <HeartHandshake className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.75} />
           <span>Leadership Timeline</span>
         </h3>
 
         <div className="relative pl-6 sm:pl-8">
-          <motion.div
-            aria-hidden="true"
-            initial={prefersReducedMotion ? undefined : { scaleY: 0 }}
-            animate={prefersReducedMotion ? undefined : { scaleY: 1 }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-            style={{ transformOrigin: "top" }}
-            className="absolute bottom-2 left-[7px] top-2 w-[2px] rounded-full bg-gradient-to-b from-[#00F0FF]/70 via-[#8B5CF6]/60 to-[#A855F7]/30 sm:left-[9px]"
-          />
-
-          <div className="flex flex-col gap-5">
-            {volunteerTimeline.map((item, index) => {
-              const isCyan = item.accent === "cyan";
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={
-                    prefersReducedMotion ? undefined : { opacity: 0, x: -16 }
-                  }
-                  animate={
-                    prefersReducedMotion ? undefined : { opacity: 1, x: 0 }
-                  }
-                  transition={{ duration: 0.42, delay: 0.1 + index * 0.07 }}
-                  className="relative"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -left-[22px] top-6 h-3.5 w-3.5 rounded-full border-2 border-[#050505] sm:-left-[28px] sm:h-4 sm:w-4 ${
-                      isCyan
-                        ? "bg-[#00F0FF] shadow-[0_0_10px_rgba(0,240,255,0.65)]"
-                        : "bg-[#A855F7] shadow-[0_0_10px_rgba(168,85,247,0.65)]"
-                    }`}
-                  />
-
-                  <GlassCard tilt className="p-5 sm:p-6">
-                    <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
-                      <div>
-                        <h4 className="font-display text-base font-bold text-white sm:text-lg">
-                          {item.role}
-                        </h4>
-                        <p className="mt-0.5 text-sm font-medium text-cyan-200/90">
-                          {item.organization}
-                        </p>
-                      </div>
-                      <Badge
-                        accent={isCyan ? "cyan" : "purple"}
-                        interactive={false}
-                        className="w-fit font-mono"
-                      >
-                        {item.period}
-                      </Badge>
+          <TimelineRail />
+          <div className="flex flex-col gap-4">
+            {volunteerTimeline.map((item, index) => (
+              <TimelineItem
+                key={item.id}
+                index={index}
+                highlight={item.accent === "cyan"}
+              >
+                <GlassCard className="p-6">
+                  <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
+                    <div>
+                      <h4 className="font-display text-base font-semibold text-[var(--text-primary)] sm:text-lg">
+                        {item.role}
+                      </h4>
+                      <p className="mt-0.5 text-sm font-medium text-[var(--accent)]">
+                        {item.organization}
+                      </p>
                     </div>
-                    <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                      {item.summary}
-                    </p>
-                  </GlassCard>
-                </motion.div>
-              );
-            })}
+                    <Badge accent={item.accent} className="w-fit font-mono">
+                      {item.period}
+                    </Badge>
+                  </div>
+                  <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+                    {item.summary}
+                  </p>
+                </GlassCard>
+              </TimelineItem>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Impact & Awards Cards */}
+      {/* Impact & Recognition */}
       <div>
-        <h3 className="mb-6 flex items-center gap-2.5 font-display text-xl font-bold text-white sm:text-2xl">
-          <Trophy className="h-5 w-5 text-[#A855F7]" />
-          <span>Impact &amp; Recognition</span>
+        <h3 className="mb-6 flex items-center gap-2 font-display text-xl font-semibold text-[var(--text-primary)]">
+          <Trophy className="h-5 w-5 text-[var(--accent)]" strokeWidth={1.75} />
+          <span>Impact & Recognition</span>
         </h3>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {volunteerImpactCards.map((card, index) => {
             const Icon =
               card.kind === "Award"
@@ -198,44 +149,33 @@ export default function Volunteer() {
                 : card.kind === "Initiative"
                   ? HeartHandshake
                   : CalendarDays;
-            const accent =
-              card.kind === "Award"
-                ? "cyan"
-                : card.kind === "Initiative"
-                  ? "purple"
-                  : "magenta";
 
             return (
-              <motion.div
+              <div
                 key={card.id}
-                initial={
-                  prefersReducedMotion ? undefined : { opacity: 0, y: 18 }
-                }
-                animate={
-                  prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
-                }
-                transition={{ duration: 0.4, delay: 0.35 + (index % 3) * 0.08 }}
+                className="card-enter h-full"
+                style={{ animationDelay: `${Math.min(index, 5) * 40}ms` }}
               >
-                <GlassCard tilt className="flex h-full flex-col gap-3 p-5">
+                <GlassCard className="flex h-full flex-col gap-3 p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.05] text-[#00F0FF]">
-                      <Icon className="h-4.5 w-4.5" />
+                    <span className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-white/[0.08] bg-white/[0.04] text-[var(--accent)]">
+                      <Icon className="h-4 w-4" strokeWidth={1.75} />
                     </span>
-                    <Badge accent={accent} interactive={false}>
+                    <Badge accent={card.kind === "Award" ? "cyan" : "neutral"}>
                       {card.kind}
                     </Badge>
                   </div>
-                  <h4 className="font-display text-base font-bold text-white">
+                  <h4 className="font-display text-base font-semibold text-[var(--text-primary)]">
                     {card.title}
                   </h4>
-                  <p className="text-xs font-medium text-cyan-200/80">
+                  <p className="text-xs font-medium text-[var(--accent)]">
                     {card.subtitle}
                   </p>
-                  <p className="text-xs leading-relaxed text-slate-400">
+                  <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
                     {card.description}
                   </p>
                 </GlassCard>
-              </motion.div>
+              </div>
             );
           })}
         </div>

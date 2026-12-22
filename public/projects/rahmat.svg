@@ -1,27 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#090510"/>
-      <stop offset="50%" stop-color="#150821"/>
-      <stop offset="100%" stop-color="#0a1020"/>
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="50%" stop-color="#18181B"/>
+      <stop offset="100%" stop-color="#09090B"/>
     </linearGradient>
     <radialGradient id="glow" cx="0.5" cy="0.45" r="0.55">
-      <stop offset="0%" stop-color="#FF2BD6" stop-opacity="0.38"/>
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.38"/>
       <stop offset="55%" stop-color="#A855F7" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="heart" x1="280" y1="110" x2="520" y2="330" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#00F0FF"/>
+      <stop offset="0%" stop-color="#22D3EE"/>
       <stop offset="50%" stop-color="#A855F7"/>
-      <stop offset="100%" stop-color="#FF2BD6"/>
+      <stop offset="100%" stop-color="#A855F7"/>
     </linearGradient>
   </defs>
   <rect width="800" height="500" fill="url(#bg)"/>
   <rect width="800" height="500" fill="url(#glow)"/>
   <circle cx="400" cy="230" r="145" stroke="url(#heart)" stroke-width="1.5" stroke-dasharray="8 10" opacity="0.55"/>
-  <circle cx="400" cy="230" r="108" stroke="#00F0FF" stroke-width="1.2" opacity="0.35"/>
+  <circle cx="400" cy="230" r="108" stroke="#22D3EE" stroke-width="1.2" opacity="0.35"/>
   <path d="M400 315C400 315 292 252 292 184C292 148 320 122 354 122C376 122 392 134 400 150C408 134 424 122 446 122C480 122 508 148 508 184C508 252 400 315 400 315Z" fill="url(#heart)" fill-opacity="0.16" stroke="url(#heart)" stroke-width="5" stroke-linejoin="round"/>
-  <path d="M352 206C368 190 384 190 400 206C416 190 432 190 448 206" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
-  <text x="400" y="405" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2">PROJECT RAHMAT</text>
-  <text x="400" y="438" text-anchor="middle" fill="#CBD5E1" font-family="Inter, Arial, sans-serif" font-size="13" letter-spacing="3.2" opacity="0.78">DRIVEN BY PURPOSE, GUIDED BY SERVICE</text>
+  <path d="M352 206C368 190 384 190 400 206C416 190 432 190 448 206" stroke="#F4F4F5" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+  <text x="400" y="405" text-anchor="middle" fill="#F4F4F5" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="2">PROJECT RAHMAT</text>
+  <text x="400" y="438" text-anchor="middle" fill="#A1A1AA" font-family="Inter, Arial, sans-serif" font-size="13" letter-spacing="3.2" opacity="0.78">DRIVEN BY PURPOSE, GUIDED BY SERVICE</text>
 </svg>
